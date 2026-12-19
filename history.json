@@ -1,0 +1,32 @@
+[
+  {
+    "time": "2026-12-19 19:42:33",
+    "prompt": "做一個99乘法表金字塔 只要有答案就好 做到15*15",
+    "code": "for i in range(1, 16):\n    row = []\n    for j in range(1, i + 1):\n        row.append(f\"{i * j:3d}\")\n    print(\" \".join(row).center(85))"
+  },
+  {
+    "time": "2026-12-19 19:41:48",
+    "prompt": "做一個99乘法表金字塔 只要有答案就好 做到15*15",
+    "code": "for i in range(1, 16):\n    line = []\n    for j in range(1, i + 1):\n        line.append(f\"{i * j:2d}\")\n    print(\" \".join(line))"
+  },
+  {
+    "time": "2026-12-19 19:40:38",
+    "prompt": "做一個99乘法表金字塔",
+    "code": "for i in range(1, 10):\n    row = \" \".join(f\"{j}x{i}={i*j:2d}\" for j in range(1, i + 1))\n    print(row.center(85))"
+  },
+  {
+    "time": "2026-12-19 19:38:29",
+    "prompt": "寫一個鋪克牌小遊戲",
+    "code": "import random\n\ndef create_deck():\n    suits = ['♠', '♥', '♦', '♣']\n    ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']\n    values = {str(i): i for i in range(2, 11)}\n    values.update({'J': 11, 'Q': 12, 'K': 13, 'A': 14})\n    \n    deck = []\n    for suit in suits:\n        for rank in ranks:\n            deck.append({'suit': suit, 'rank': rank, 'value': values[rank]})\n    random.shuffle(deck)\n    return deck\n\ndef card_to_string(card):\n    return f\"{card['suit']}{card['rank']}\"\n\ndef play_game():\n    print(\"=== 簡易撲克牌比大小遊戲 ===\")\n    print(\"規則：發給玩家與電腦各一張牌，點数大者獲勝。\\n\")\n    \n    deck = create_deck()\n    \n    if len(deck) < 2:\n        print(\"牌庫不足！\")\n        return\n\n    player_card = deck.pop()\n    computer_card = deck.pop()\n    \n    print(f\"你的牌：{card_to_string(player_card)}\")\n    print(f\"電腦的牌：{card_to_string(computer_card)}\")\n    print(\"-\" * 25)\n    \n    if player_card['value'] > computer_card['value']:\n        print(\"恭喜你，你贏了！\")\n    elif player_card['value'] < computer_card['value']:\n        print(\"很可惜，電腦贏了！\")\n    else:\n        print(\"平手！\")\n\nif __name__ == \"__main__\":\n    play_game()"
+  },
+  {
+    "time": "2026-12-19 19:38:19",
+    "prompt": "寫一個鋪克牌小遊戲",
+    "code": "import random\n\ndef create_deck():\n    suits = ['♠', '♥', '♦', '♣']\n    ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']\n    values = {str(i): i for i in range(2, 11)}\n    values.update({'J': 11, 'Q': 12, 'K': 13, 'A': 14})\n    \n    deck = []\n    for suit in suits:\n        for rank in ranks:\n            deck.append({'suit': suit, 'rank': rank, 'value': values[rank]})\n    random.shuffle(deck)\n    return deck\n\ndef card_to_string(card):\n    return f\"{card['suit']}{card['rank']}\"\n\ndef play_game():\n    print(\"=== 簡易撲克牌比大小遊戲 ===\")\n    deck = create_deck()\n    \n    player_card = deck.pop()\n    computer_card = deck.pop()\n    \n    print(f\"你的牌: {card_to_string(player_card)}\")\n    print(f\"電腦的牌: {card_to_string(computer_card)}\")\n    \n    if player_card['value'] > computer_card['value']:\n        print(\"恭喜你，你贏了！\")\n    elif player_card['value'] < computer_card['value']:\n        print(\"很可惜，電腦贏了！\")\n    else:\n        print(\"平手！\")\n\nif __name__ == \"__main__\":\n    play_game()"
+  },
+  {
+    "time": "2026-12-19 19:37:06",
+    "prompt": "寫一個鋪克牌小遊戲",
+    "code": "import random\n\nSUITS = ['♠', '♥', '♦', '♣']\nRANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']\nVALUES = {\n    '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7, '8': 8, '9': 9, '10': 10,\n    'J': 10, 'Q': 10, 'K': 10, 'A': 11\n}\n\ndef create_deck():\n    deck = [f\"{suit}{rank}\" for suit in SUITS for rank in RANKS]\n    random.shuffle(deck)\n    return deck\n\ndef calculate_score(hand):\n    score = 0\n    ace_count = 0\n    for card in hand:\n        rank = card[1:]\n        score += VALUES[rank]\n        if rank == 'A':\n            ace_count += 1\n    \n    while score > 21 and ace_count > 0:\n        score -= 10\n        ace_count -= 1\n    return score\n\ndef show_hands(player_hand, dealer_hand, hide_dealer=True):\n    print(\"\\n\" + \"=\" * 30)\n    if hide_dealer:\n        print(f\"莊家手牌: [{dealer_hand[0]}, ??] (點數: ??)\")\n    else:\n        print(f\"莊家手牌: {dealer_hand} (點數: {calculate_score(dealer_hand)})\")\n    \n    player_score = calculate_score(player_hand)\n    print(f\"你的手牌: {player_hand} (點數: {player_score})\")\n    print(\"=\" * 30)\n\ndef play_round():\n    deck = create_deck()\n    player_hand = [deck.pop(), deck.pop()]\n    dealer_hand = [deck.pop(), deck.pop()]\n\n    show_hands(player_hand, dealer_hand, hide_dealer=True)\n\n    if calculate_score(player_hand) == 21:\n        print(\"恭喜！天生 21 點 (Blackjack)！\")\n        return\n\n    while True:\n        choice = input(\"是否要要牌？ (h: 要牌 / s: 停牌): \").strip().lower()\n        if choice == 'h':\n            player_hand.append(deck.pop())\n            show_hands(player_hand, dealer_hand, hide_dealer=True)\n            score = calculate_score(player_hand)\n            if score > 21:\n                print(\"爆牌了！你輸了這局。\")\n                return\n            elif score == 21:\n                break\n        elif choice == 's':\n            break\n        else:\n            print(\"無效輸入，請輸入 'h' 或 's'。\")\n\n    print(\"\\n輪到莊家回合...\")\n    show_hands(player_hand, dealer_hand, hide_dealer=False)\n    \n    while calculate_score(dealer_hand) < 17:\n        new_card = deck.pop()\n        dealer_hand.append(new_card)\n        print(f\"莊家抽了一張牌: {new_card}\")\n        show_hands(player_hand, dealer_hand, hide_dealer=False)\n\n    player_score = calculate_score(player_hand)\n    dealer_score = calculate_score(dealer_hand)\n\n    print(\"\\n--- 結算結果 ---\")\n    print(f\"你的最終點數: {player_score}\")\n    print(f\"莊家的最終點數: {dealer_score}\")\n\n    if dealer_score > 21:\n        print(\"莊家爆牌，你贏了！🎉\")\n    elif player_score > dealer_score:\n        print(\"點數比莊家大，你贏了！🎉\")\n    elif player_score < dealer_score:\n        print(\"點數比莊家小，你輸了！😢\")\n    else:\n        print(\"平手 (Push)！🤝\")\n\ndef main():\n    print(\"歡迎來到 21 點 (Blackjack) 撲克牌遊戲！\")\n    while True:\n        play_round()\n        replay = input(\"\\n還要再玩一局嗎？ (y/n): \").strip().lower()\n        if replay != 'y':\n            print(\"感謝遊玩，下次見！\")\n            break\n\nif __name__ == '__main__':\n    main()"
+  }
+]
